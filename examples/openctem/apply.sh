@@ -3,7 +3,7 @@
 # Usage: apply.sh SHA. octl stops/starts the api around this script when a migration is destructive.
 # The DB password is read from the root .env at run time and never printed.
 set -euo pipefail
-P=$1; ROOT=/home/ubuntu/projects/openctemio; SP=$ROOT/agent-ops/supervisor
+P=$1; ROOT=/home/example/workspace; SP=$ROOT/ops/supervisor
 TS=$(cat "$SP/ts"); M="$SP/mig-$TS"
 [ -d "$M" ] || { echo "no rehearsed migrations at $M" >&2; exit 1; }
 PW=$(grep -E '^DB_PASSWORD=' "$ROOT/.env" | cut -d= -f2-)

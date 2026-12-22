@@ -2,7 +2,7 @@
 # Backup live, extract the commit's migrations, rehearse them on a restored copy.
 # Usage: rehearse.sh SHA   (octl passes a validated, quoted commit id)
 set -euo pipefail
-P=$1; ROOT=/home/ubuntu/projects/openctemio; SP=$ROOT/agent-ops/supervisor
+P=$1; ROOT=/home/example/workspace; SP=$ROOT/ops/supervisor
 TS=$(date -u +%Y%m%dT%H%M%SZ); echo "$TS" > "$SP/ts"
 mkdir -p ~/backups
 docker exec openctemio-postgres-1 pg_dump -U openctem -d openctem -Fc > ~/backups/openctem-pre-deploy-$TS.dump
